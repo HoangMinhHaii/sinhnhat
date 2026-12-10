@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chúc Mừng Sinh Nhật Người Yêu ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Canvas cho hiệu ứng sao, tim bay, pháo hoa & confetti -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Nút nhạc -->
+    <button
+      id="music-btn"
+      class="music-btn hidden"
+      title="Bật/Tắt nhạc sinh nhật"
+    >
+      <span id="music-icon">🎵</span>
+      <span id="music-label">Bật nhạc</span>
+    </button>
+
+    <!-- TRANG 1: MÀN HÌNH NHẬP MẬT KHẨU VỚI ẢNH + BÀN PHÍM SỐ -->
+    <section id="page-lock" class="screen active">
+      <div class="lock-layout">
+        <!-- Ảnh bên trái -->
+        <div class="lock-photo-card">
+          <div class="photo-frame">
+            <img id="lock-photo" src="images/anh1.jpg" alt="Ảnh kỷ niệm" />
+            <div class="photo-caption">Món quà nhỏ dành riêng cho em 💝</div>
+          </div>
+        </div>
+
+        <!-- Bàn phím nhập mật khẩu bên phải -->
+        <div class="lock-keypad-card">
+          <h1 class="lock-title">Nhập Mật Khẩu</h1>
+          <p class="lock-subtitle">Chạm vào bàn phím để mở quà nhé ✨</p>
+
+          <div class="pin-display" id="pin-display">
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+          </div>
+
+          <p id="error-msg" class="error-msg" aria-live="polite"></p>
+
+          <div class="keypad" id="keypad">
+            <button type="button" class="key" data-key="1">1</button>
+            <button type="button" class="key" data-key="2">2</button>
+            <button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key" data-key="4">4</button>
+            <button type="button" class="key" data-key="5">5</button>
+            <button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key" data-key="7">7</button>
+            <button type="button" class="key" data-key="8">8</button>
+            <button type="button" class="key" data-key="9">9</button>
+            <button type="button" class="key key-fn" data-action="clear">
+              Xóa
+            </button>
+            <button type="button" class="key" data-key="0">0</button>
+            <button type="button" class="key key-fn" data-action="back">
+              ⌫
+            </button>
+          </div>
+
+          <p class="hint-text">
+            <!-- Gợi ý: <strong>1012</strong> (có thể đổi trong script.js) -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 2: CHỮ CHẠY DẦN (TYPEWRITER) -->
+    <section id="page-letter" class="screen hidden">
+      <div class="letter-card">
+        <div class="letter-badge">💌 Gửi Người Anh Yêu</div>
+        <div id="typewriter-text" class="typewriter-text"></div>
+        <button id="to-cake-btn" class="btn-action hidden">
+          🎂 Xem Bánh Sinh Nhật Nhé
+        </button>
+      </div>
+    </section>
+
+    <!-- TRANG 3: BÁNH SINH NHẬT HIỆN DẦN DẦN & THỔI NẾN -->
+    <main id="page-cake" class="screen hidden">
+      <div class="celebration-container">
+        <header class="hero-header">
+          <p class="badge">✨ Happy Birthday ✨</p>
+          <h1 class="main-title">Chúc Mừng Sinh Nhật Em</h1>
+          <p class="subtitle">Hãy ước một điều thật đẹp rồi thổi nến nhé ❤️</p>
+        </header>
+
+        <div class="cake-stage">
+          <div class="cake-glow"></div>
+          <div class="cake" id="birthday-cake">
+            <div class="candles reveal-step" data-step="4">
+              <div class="candle" data-candle="1">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle" data-candle="2">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle" data-candle="3">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+            </div>
+
+            <div class="tier tier-top reveal-step" data-step="3">
+              <div class="icing-top"></div>
+              <div class="drips">
+                <span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+              <div class="sprinkles">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i>
+                <i class="s4"></i><i class="s5"></i><i class="s6"></i>
+              </div>
+            </div>
+
+            <div class="tier tier-bottom reveal-step" data-step="2">
+              <div class="icing-top"></div>
+              <div class="drips">
+                <span></span><span></span><span></span><span></span><span></span
+                ><span></span><span></span>
+              </div>
+              <div class="cake-ribbon">
+                <span class="ribbon-heart">💖</span>
+              </div>
+            </div>
+
+            <div class="plate reveal-step" data-step="1"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="blow-btn" class="btn-action">
+            🌬️ Thổi Nến &amp; Mở Kỷ Niệm
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TRANG 4: ẢNH & CHỮ CHẢY XUỐNG TỪ TỪ, XOAY & PHÓNG TO THU NHỎ -->
+    <section id="page-gallery" class="screen hidden">
+      <div class="flow-scene" id="flow-scene">
+        <div class="flow-world" id="flow-world">
+          <!-- Ảnh và chữ chảy xuống sẽ được tạo bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
