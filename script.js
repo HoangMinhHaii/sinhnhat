@@ -150,18 +150,18 @@ blowBtn.addEventListener("click", blowOutAndShowGallery);
 
 // ===== TRANG 4: ẢNH & CHỮ CHẢY XUỐNG 3D (XOAY & PHÓNG TO THU NHỎ) =====
 const FLOW_TEXTS = [
-  "Chúc mừng sinh nhật ❤️",
+  "Chúc mừng sinh nhật em yêu ❤️",
   "Mãi yêu em 💕",
-  "Tuổi mới thật rực rỡ ✨",
+  "Chúc em yêu tuổi mới thật vui vẻ",
   "Cảm ơn em đã đến bên anh 💖",
-  "Hạnh phúc mãi nhé 🎂",
+  "Anh yêu emm 💕",
   "Yêu em nhiều lắm 💝",
-  "Em là ánh nắng của anh ☀️",
+  "Anh yêu vợ nhiềuuuuu💖❤️❤️",
   "Mãi bên nhau nhé 💑",
-  "Chúc em luôn mỉm cười 😊",
+  "Mình sẽ yêu nhauu cả đờiii💖💖💕❤️",
   "Happy Birthday My Love 🎉",
   "Thương em nhất trên đời 💗",
-  "Mọi điều ước đều thành hiện thực 🌟",
+  "Anh yêu vợ nhất trên đời ❤️💕❤️",
 ];
 
 const flowScene = document.getElementById("flow-scene");
